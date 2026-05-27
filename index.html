@@ -3,43 +3,75 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>Date Anfrage ❤️</title>
+<title>Date mit mir? ❤️</title>
+
 <style>
-    body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        background: linear-gradient(to right, #ff9a9e, #fad0c4);
-        color: #333;
-        padding: 50px;
-    }
-    h1 {
-        font-size: 2.5em;
-    }
-    button {
-        padding: 15px 25px;
-        font-size: 18px;
-        margin: 10px;
-        border: none;
-        border-radius: 10px;
-        cursor: pointer;
-    }
-    #yesBtn {
-        background-color: #4CAF50;
-        color: white;
-    }
-    #noBtn {
-        background-color: #f44336;
-        color: white;
-        position: absolute;
-    }
-    #step2, #step3 {
-        display: none;
-    }
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    padding: 50px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesBtn {
+    background-color: #00c853;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #d50000;
+    position: absolute;
+}
+
+#step2, #step3, #countdown {
+    display: none;
+}
+
+input, select {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Herzen */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
 </style>
+
 </head>
+
 <body>
 
-<h1>Möchtest du mit mir auf ein Date gehen? ❤️</h1>
+<h1>Josefine, möchtest du mit mir Jason auf ein Date gehen? ❤️</h1>
 
 <button id="yesBtn">Ja, sehr gerne 😍</button> <button id="noBtn">Nein, auf keinen Fall 😅</button>
 
@@ -51,23 +83,31 @@
 </div>
 
 <div id="step3">
-    <h2>Was möchtest du machen? 🍕🍔🍣</h2>
+    <h2>Was möchtest du machen? 😏</h2>
     <select id="activity">
         <option>Burger essen 🍔</option>
-        <option>Pizza 🍕</option>
+        <option>Pizza essen 🍕</option>
         <option>Eis essen 🍦</option>
         <option>Sushi 🍣</option>
         <option>Kino 🎬</option>
         <option>Spazieren gehen 🌳</option>
-        <option>Netflix & Chill 😏</option>
+        <option>Bowling 🎳</option>
+        <option>Minigolf ⛳</option>
+        <option>Shoppen 🛍️</option>
+        <option>Romantisches Dinner 🍷</option>
     </select>
     <br><br>
     <button onclick="finish()">Fertig ❤️</button>
 </div>
 
-<script>
-const noBtn = document.getElementById("noBtn");
+<div id="countdown">
+    <h2>Ich freu mich schon 😍</h2>
+    <h3 id="timer"></h3>
+</div>
 
+<script>
+// Nein Button bewegt sich 😈
+const noBtn = document.getElementById("noBtn");
 noBtn.addEventListener("mouseover", () => {
     const x = Math.random() * (window.innerWidth - 100);
     const y = Math.random() * (window.innerHeight - 100);
@@ -75,14 +115,17 @@ noBtn.addEventListener("mouseover", () => {
     noBtn.style.top = y + "px";
 });
 
+// Ja Button
 document.getElementById("yesBtn").onclick = () => {
     document.getElementById("step2").style.display = "block";
 };
 
+// Weiter zu Auswahl
 function goToStep3() {
     document.getElementById("step3").style.display = "block";
 }
 
+// Finale Funktion
 function finish() {
     const date = document.getElementById("datePicker").value;
     const activity = document.getElementById("activity").value;
@@ -92,8 +135,53 @@ function finish() {
         return;
     }
 
-    alert("Perfekt ❤️ Unser Date ist am " + date + " und wir gehen " + activity + "!");
+    document.getElementById("countdown").style.display = "block";
+
+    const targetDate = new Date(date).getTime();
+
+    const interval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+            document.getElementById("timer").innerHTML = "Es ist soweit ❤️";
+            clearInterval(interval);
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((distance / (1000 * 60)) % 60);
+        const seconds = Math.floor((distance / 1000) % 60);
+
+        document.getElementById("timer").innerHTML =
+            "Unser Date ist in " + days + " Tagen, " +
+            hours + " Stunden, " +
+            minutes + " Minuten und " +
+            seconds + " Sekunden ❤️";
+    }, 1000);
+
+    // WhatsApp Nachricht
+    const message = "Hey Jason ❤️ Ich (Josefine 😘) habe JA gesagt! Unser Date ist am " + date + " und wir gehen " + activity + " 😍";
+
+    setTimeout(() => {
+        window.open("https://wa.me/?text=" + encodeURIComponent(message));
+    }, 3000);
 }
+
+// Herzen Animation ❤️
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
 </script>
 
 </body>
