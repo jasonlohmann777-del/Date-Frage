@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Date Anfrage ❤️</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        color: #333;
+        padding: 50px;
+    }
+    h1 {
+        font-size: 2.5em;
+    }
+    button {
+        padding: 15px 25px;
+        font-size: 18px;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+    }
+    #yesBtn {
+        background-color: #4CAF50;
+        color: white;
+    }
+    #noBtn {
+        background-color: #f44336;
+        color: white;
+        position: absolute;
+    }
+    #step2, #step3 {
+        display: none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Möchtest du mit mir auf ein Date gehen? ❤️</h1>
+
+<button id="yesBtn">Ja, sehr gerne 😍</button> <button id="noBtn">Nein, auf keinen Fall 😅</button>
+
+<div id="step2">
+    <h2>Wähle ein Datum 📅</h2>
+    <input type="date" id="datePicker">
+    <br><br>
+    <button onclick="goToStep3()">Weiter</button>
+</div>
+
+<div id="step3">
+    <h2>Was möchtest du machen? 🍕🍔🍣</h2>
+    <select id="activity">
+        <option>Burger essen 🍔</option>
+        <option>Pizza 🍕</option>
+        <option>Eis essen 🍦</option>
+        <option>Sushi 🍣</option>
+        <option>Kino 🎬</option>
+        <option>Spazieren gehen 🌳</option>
+        <option>Netflix & Chill 😏</option>
+    </select>
+    <br><br>
+    <button onclick="finish()">Fertig ❤️</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+
+document.getElementById("yesBtn").onclick = () => {
+    document.getElementById("step2").style.display = "block";
+};
+
+function goToStep3() {
+    document.getElementById("step3").style.display = "block";
+}
+
+function finish() {
+    const date = document.getElementById("datePicker").value;
+    const activity = document.getElementById("activity").value;
+
+    if (!date) {
+        alert("Bitte wähle ein Datum!");
+        return;
+    }
+
+    alert("Perfekt ❤️ Unser Date ist am " + date + " und wir gehen " + activity + "!");
+}
+</script>
+
+</body>
+</html>
